@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "AgriGuide API Collection V2 (Seeded)",
+    "description": "Complete Postman Collection for Agriguide. Includes 5 populated samples for each entity + Full Admin Dashboard.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Users",
+      "item": [
+        { "name": "Register User 1 (Admin)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Super Admin\", \"email\": \"admin@agriguide.com\", \"password\": \"admin123\", \"phone\": \"1000000001\", \"role\": \"ADMIN\"}" }, "url": "http://localhost:8080/api/users/register" } },
+        { "name": "Register User 2 (Farmer)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"John Farmer\", \"email\": \"farmer1@agriguide.com\", \"password\": \"farm123\", \"phone\": \"1000000002\", \"role\": \"FARMER\"}" }, "url": "http://localhost:8080/api/users/register" } },
+        { "name": "Register User 3 (Farmer)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Jane Farmer\", \"email\": \"farmer2@agriguide.com\", \"password\": \"farm123\", \"phone\": \"1000000003\", \"role\": \"FARMER\"}" }, "url": "http://localhost:8080/api/users/register" } },
+        { "name": "Register User 4 (Expert)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Dr. Soil Expert\", \"email\": \"expert1@agriguide.com\", \"password\": \"expert123\", \"phone\": \"1000000004\", \"role\": \"EXPERT\"}" }, "url": "http://localhost:8080/api/users/register" } },
+        { "name": "Register User 5 (Buyer)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Market Buyer\", \"email\": \"buyer1@agriguide.com\", \"password\": \"buyer123\", \"phone\": \"1000000005\", \"role\": \"BUYER\"}" }, "url": "http://localhost:8080/api/users/register" } },
+        { "name": "Login", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"email\": \"admin@agriguide.com\", \"password\": \"admin123\"}" }, "url": "http://localhost:8080/api/users/login" } }
+      ]
+    },
+    {
+      "name": "02. Crops & Recommendations",
+      "item": [
+        { "name": "Add Crop 1 (Wheat)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Wheat\", \"season\": \"Rabi\", \"soilType\": \"Loamy\", \"duration\": \"120 days\", \"description\": \"High yielding winter crop.\"}" }, "url": "http://localhost:8080/api/crops" } },
+        { "name": "Add Crop 2 (Rice)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Rice\", \"season\": \"Kharif\", \"soilType\": \"Clayey\", \"duration\": \"140 days\", \"description\": \"Staple monsoon crop requiring high water.\"}" }, "url": "http://localhost:8080/api/crops" } },
+        { "name": "Add Crop 3 (Maize)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Maize\", \"season\": \"Kharif\", \"soilType\": \"Sandy Loam\", \"duration\": \"90 days\", \"description\": \"Corn crop suitable for moderate rain.\"}" }, "url": "http://localhost:8080/api/crops" } },
+        { "name": "Add Crop 4 (Cotton)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Cotton\", \"season\": \"Kharif\", \"soilType\": \"Black Soil\", \"duration\": \"150 days\", \"description\": \"Cash crop thriving in dry regions.\"}" }, "url": "http://localhost:8080/api/crops" } },
+        { "name": "Add Crop 5 (Mustard)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Mustard\", \"season\": \"Rabi\", \"soilType\": \"Sandy\", \"duration\": \"100 days\", \"description\": \"Oilseed crop requiring low moisture.\"}" }, "url": "http://localhost:8080/api/crops" } },
+        { "name": "Get Recommendation", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"userId\": 2, \"soilType\": \"Clayey\", \"season\": \"Kharif\", \"location\": \"Punjab\"}" }, "url": "http://localhost:8080/api/recommendations" } }
+      ]
+    },
+    {
+      "name": "03. Marketplace",
+      "item": [
+        {
+          "name": "Fruits",
+          "item": [
+            { "name": "Create Fruit 1", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Organic Apples\", \"price\": 120.0, \"quantity\": 50, \"description\": \"Fresh Shimla Apples (kg)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/fruits" } },
+            { "name": "Create Fruit 2", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Bananas\", \"price\": 40.0, \"quantity\": 200, \"description\": \"Raw bananas (dozen)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/fruits" } },
+            { "name": "Create Fruit 3", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Alphonso Mangoes\", \"price\": 500.0, \"quantity\": 20, \"description\": \"Export quality (dozen)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/fruits" } },
+            { "name": "Create Fruit 4", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Papaya\", \"price\": 60.0, \"quantity\": 30, \"description\": \"Farm fresh papayas (piece)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/fruits" } },
+            { "name": "Create Fruit 5", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Grapes\", \"price\": 80.0, \"quantity\": 40, \"description\": \"Seedless grapes (kg)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/fruits" } }
+          ]
+        },
+        {
+          "name": "Seeds",
+          "item": [
+            { "name": "Create Seed 1", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Wheat Seeds HD2967\", \"price\": 1500.0, \"quantity\": 10, \"description\": \"40kg sac\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/seeds" } },
+            { "name": "Create Seed 2", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Basmati Rice Seeds\", \"price\": 2000.0, \"quantity\": 5, \"description\": \"50kg sac premium\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/seeds" } },
+            { "name": "Create Seed 3", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Tomato Seeds Hybrid\", \"price\": 300.0, \"quantity\": 50, \"description\": \"100g packet\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/seeds" } },
+            { "name": "Create Seed 4", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Sunflower Seeds\", \"price\": 450.0, \"quantity\": 20, \"description\": \"1kg organic seeds\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/seeds" } },
+            { "name": "Create Seed 5", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Cotton Seeds BT\", \"price\": 800.0, \"quantity\": 30, \"description\": \"Packet of BT Cotton\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/seeds" } },
+            { "name": "Get All Seeds", "request": { "method": "GET", "url": "http://localhost:8080/api/seeds" } }
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "item": [
+            { "name": "Create Veg 1", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Potatoes\", \"price\": 20.0, \"quantity\": 500, \"description\": \"Grade A (kg)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/vegetables" } },
+            { "name": "Create Veg 2", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Tomatoes\", \"price\": 40.0, \"quantity\": 200, \"description\": \"Red rip tomatoes (kg)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/vegetables" } },
+            { "name": "Create Veg 3", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Onion\", \"price\": 30.0, \"quantity\": 400, \"description\": \"Nasik Onions (kg)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/vegetables" } },
+            { "name": "Create Veg 4", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Carrots\", \"price\": 50.0, \"quantity\": 100, \"description\": \"Fresh winter carrots (kg)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/vegetables" } },
+            { "name": "Create Veg 5", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Spinach\", \"price\": 15.0, \"quantity\": 50, \"description\": \"Leafy spinach (bunch)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/vegetables" } }
+          ]
+        },
+        {
+          "name": "Pulses",
+          "item": [
+            { "name": "Create Pulse 1", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Lentils (Masoor)\", \"price\": 90.0, \"quantity\": 100, \"description\": \"Premium grade (kg)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/pulses" } },
+            { "name": "Create Pulse 2", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Chickpeas (Chana)\", \"price\": 110.0, \"quantity\": 80, \"description\": \"Kabuli chana (kg)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/pulses" } },
+            { "name": "Create Pulse 3", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Green Gram (Moong)\", \"price\": 100.0, \"quantity\": 60, \"description\": \"Organic Moong Dal (kg)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/pulses" } },
+            { "name": "Create Pulse 4", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Pigeon Peas (Toor)\", \"price\": 130.0, \"quantity\": 120, \"description\": \"Unpolished Toor Dal (kg)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/pulses" } },
+            { "name": "Create Pulse 5", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Black Gram (Urad)\", \"price\": 140.0, \"quantity\": 40, \"description\": \"Whole Urad (kg)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/pulses" } }
+          ]
+        },
+        {
+          "name": "Herbs",
+          "item": [
+            { "name": "Create Herb 1", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Mint Leaves\", \"price\": 10.0, \"quantity\": 50, \"description\": \"Fresh mint (bunch)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/herbs" } },
+            { "name": "Create Herb 2", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Coriander\", \"price\": 15.0, \"quantity\": 100, \"description\": \"Fresh coriander (bunch)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/herbs" } },
+            { "name": "Create Herb 3", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Basil (Tulsi)\", \"price\": 50.0, \"quantity\": 20, \"description\": \"Holy basil saplings\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/herbs" } },
+            { "name": "Create Herb 4", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Oregano\", \"price\": 200.0, \"quantity\": 10, \"description\": \"Dried oregano leaves (100g)\", \"sellerId\": 3}" }, "url": "http://localhost:8080/api/herbs" } },
+            { "name": "Create Herb 5", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Thyme\", \"price\": 250.0, \"quantity\": 5, \"description\": \"Fresh thyme (100g)\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/herbs" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Forum & Community",
+      "item": [
+        { "name": "Create Post 1", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"title\": \"Tomato blight problem\", \"content\": \"My tomatoes are rotting. Help!\", \"authorId\": 2}" }, "url": "http://localhost:8080/api/forum/posts" } },
+        { "name": "Create Post 2", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"title\": \"Best fertilizer for wheat?\", \"content\": \"What NPK ratio is best for early stage wheat?\", \"authorId\": 3}" }, "url": "http://localhost:8080/api/forum/posts" } },
+        { "name": "Create Post 3", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"title\": \"Market prices drop\", \"content\": \"Onion prices are crashing. Should I hold?\", \"authorId\": 2}" }, "url": "http://localhost:8080/api/forum/posts" } },
+        { "name": "Create Post 4", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"title\": \"Organic farming subsidies\", \"content\": \"Any new schemes announced for zero budget farming?\", \"authorId\": 3}" }, "url": "http://localhost:8080/api/forum/posts" } },
+        { "name": "Create Post 5", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"title\": \"Pest control in Cotton\", \"content\": \"Dealing with pink bollworm issues.\", \"authorId\": 2}" }, "url": "http://localhost:8080/api/forum/posts" } },
+        { "name": "Add Comment", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"content\": \"Use copper fungicide for the blight.\", \"postId\": 1, \"authorId\": 4}" }, "url": "http://localhost:8080/api/forum/comments" } }
+      ]
+    },
+    {
+      "name": "05. Admin Dashboard",
+      "item": [
+        {
+          "name": "Admin: Users",
+          "item": [
+            { "name": "Get All Users", "request": { "method": "GET", "url": "http://localhost:8080/api/admin/users" } },
+            { "name": "Create User Admin Bypass", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Forced User\", \"email\": \"force@agriguide.com\", \"password\": \"xxx\", \"phone\": \"000\", \"role\": \"FARMER\"}" }, "url": "http://localhost:8080/api/admin/users" } },
+            { "name": "Update User", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Super Admin Updated\", \"email\": \"admin@agriguide.com\", \"password\": \"admin123\", \"phone\": \"1000000001\", \"role\": \"EXPERT\"}" }, "url": "http://localhost:8080/api/admin/users/1" } },
+            { "name": "Delete User", "request": { "method": "DELETE", "url": "http://localhost:8080/api/admin/users/5" } }
+          ]
+        },
+        {
+          "name": "Admin: Crops",
+          "item": [
+            { "name": "Get All Crops", "request": { "method": "GET", "url": "http://localhost:8080/api/admin/crops" } },
+            { "name": "Add Crop", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Millets\", \"season\": \"Kharif\", \"soilType\": \"Dry\", \"duration\": \"80 days\", \"description\": \"Drought resistant\"}" }, "url": "http://localhost:8080/api/admin/crops" } },
+            { "name": "Delete Crop", "request": { "method": "DELETE", "url": "http://localhost:8080/api/admin/crops/1" } }
+          ]
+        },
+        {
+          "name": "Admin: Marketplace",
+          "item": [
+            { "name": "Get Seeds", "request": {"method": "GET", "url": "http://localhost:8080/api/admin/marketplace/seeds"} },
+            { "name": "Get Fruits", "request": {"method": "GET", "url": "http://localhost:8080/api/admin/marketplace/fruits"} },
+            { "name": "Get Veg", "request": {"method": "GET", "url": "http://localhost:8080/api/admin/marketplace/vegetables"} },
+            { "name": "Get Pulses", "request": {"method": "GET", "url": "http://localhost:8080/api/admin/marketplace/pulses"} },
+            { "name": "Get Herbs", "request": {"method": "GET", "url": "http://localhost:8080/api/admin/marketplace/herbs"} },
+            { "name": "Update Market Listing", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\"name\": \"Overridden Apples\", \"price\": 999.0, \"quantity\": 0, \"description\": \"Censored\", \"sellerId\": 2}" }, "url": "http://localhost:8080/api/admin/marketplace/fruits/1" } }
+          ]
+        },
+        {
+          "name": "Admin: Social",
+          "item": [
+            { "name": "Get All Posts", "request": { "method": "GET", "url": "http://localhost:8080/api/admin/forum/posts" } },
+            { "name": "Get Support Tickets", "request": { "method": "GET", "url": "http://localhost:8080/api/admin/support-requests" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
